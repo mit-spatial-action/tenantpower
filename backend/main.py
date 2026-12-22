@@ -4,16 +4,12 @@ from typing import Annotated, Set, Union
 from fastapi import FastAPI, Depends, Security, status, APIRouter, Response, Path, Query
 from fastapi.security import APIKeyHeader
 from pydantic_settings import BaseSettings, SettingsConfigDict
-from pydantic import computed_field, field_validator
+from pydantic import computed_field, field_validator, PostgresDsn
 import asyncpg
 
 
 class Settings(BaseSettings):
-    db_user: str
-    db_host: str
-    db_name: str
-    db_pass: str
-    db_port: str
+    database_url: PostgresDsn
     api_keys: Union[Set[str], str] = set()
 
     @field_validator("api_keys", mode="before")
@@ -22,11 +18,6 @@ class Settings(BaseSettings):
         if isinstance(v, str):
             return {key.strip() for key in v.split(",") if key.strip()}
         return v
-
-    @computed_field
-    @property
-    def db_url(self) -> str:
-        return f"postgresql://{self.db_user}:{self.db_pass}@{self.db_host}:{self.db_port}/{self.db_name}"
 
     model_config = SettingsConfigDict(env_file=".env", case_sensitive=False)
 
@@ -66,7 +57,7 @@ v1 = APIRouter(prefix="/v1", tags=["v1"], dependencies=[Depends(validate_key)])
 async def get_clusters(
     id: Annotated[int, Path(title="The ID of the cluster to filter by")],
 ):
-    conn = await asyncpg.connect(settings.db_url)
+    conn = await asyncpg.connect(str(settings.database_url))
     try:
         query = """
             SELECT jsonb_build_object(
@@ -102,7 +93,7 @@ async def get_props(
     id: Annotated[int, Path(title="The ID of the property.")],
     bare: Annotated[bool, Query()] = False,
 ):
-    conn = await asyncpg.connect(settings.db_url)
+    conn = await asyncpg.connect(str(settings.database_url))
     cols = "id, clst, geometry" if bare else "*"
     try:
         query = f"""
@@ -141,7 +132,7 @@ async def get_props_by_loc(
     n: Annotated[int, Query(gt=0)],
     bare: Annotated[bool, Query()] = False,
 ):
-    conn = await asyncpg.connect(settings.db_url)
+    conn = await asyncpg.connect(str(settings.database_url))
     cols = "id, clst, geometry" if bare else "*"
     try:
         query = f"""
@@ -175,7 +166,7 @@ app.include_router(v1)
 
 @app.get("/")
 async def get_root():
-    conn = await asyncpg.connect(settings.db_url)
+    conn = await asyncpg.connect(str(settings.database_url))
     status = await get_system_status(conn)
     return {
         "app": TITLE,
