@@ -1,5 +1,5 @@
 [project]
-name = "tenantpower-backend"
+name = "tenant-power-api"
 version = "1.0.0"
 description = "FastAPI backend for archived TenantPower application."
 readme = "README.md"

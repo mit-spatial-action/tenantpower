@@ -11,7 +11,7 @@ The tool operationalized an entity resolution workflow using [the dedupe Python 
 ## Repo Contents
 
 + [`app`](https://github.com/mit-spatial-action/tenantpower/tree/main/app): Frontend. Svelte/SvelteKit Typescript application. Originally written in vanilla HTML/JS/CSS.
-+ [`backend`](https://github.com/mit-spatial-action/tenantpower/tree/main/backend): Backend. FastAPI (Python) application built on top of a PostgreSQL/PostGIS database. Originally written in Express.
++ [`api`](https://github.com/mit-spatial-action/tenantpower/tree/main/api): Backend. FastAPI (Python) application built on top of a PostgreSQL/PostGIS database. Originally written in Express.
 + [`pipelines`](https://github.com/mit-spatial-action/tenantpower/tree/main/pipelines): Data pipelines including trained [dedupe](https://github.com/dedupeio/dedupe) model.
 
   > ⚠️ __Dead code alert!__ ⚠️ No attempt has been made to resuscitate `pipelines` for archiving.

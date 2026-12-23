@@ -4,7 +4,7 @@ The archival Tenant Power tool is a [Svelte](https://github.com/sveltejs/svelte)
 
 ## Setting Up a Development Environment
 
-The application relies heavily on [mapbox-gl-js](https://github.com/mapbox/mapbox-gl-js), which requires a token. It also needs to a pass an authentication credential to the [backend](https://github.com/mit-spatial-action/tenantpower.org/tree/main/backend). These should be stored in a .env file as follows (see also [.env.example](https://github.com/mit-spatial-action/tenantpower.org/tree/main/app/.env.example)):
+The application relies heavily on [mapbox-gl-js](https://github.com/mapbox/mapbox-gl-js), which requires a token. It also needs to a pass an authentication credential to the [backend API](https://github.com/mit-spatial-action/tenantpower.org/tree/main/api/). These should be stored in a .env file as follows (see also [.env.example](https://github.com/mit-spatial-action/tenantpower.org/tree/main/app/.env.example)):
 
 ```sh
 PUBLIC_MB_TOKEN=

@@ -16,7 +16,7 @@ DB_PORT=
 API_KEYS=","
 ```
 
-This project uses the `uv` package and project manager. [Consult the documentation for installation instructions](https://github.com/astral-sh/uv). Then, from the `backend` directory...
+This project uses the `uv` package and project manager. [Consult the documentation for installation instructions](https://github.com/astral-sh/uv). Then, from the `api` directory...
 
 ```bash
 uv sync
