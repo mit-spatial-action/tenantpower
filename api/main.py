@@ -19,7 +19,11 @@ class Settings(BaseSettings):
             return {key.strip() for key in v.split(",") if key.strip()}
         return v
 
-    model_config = SettingsConfigDict(env_file=".env", case_sensitive=False)
+    model_config = SettingsConfigDict(
+        env_file=".env", 
+        case_sensitive=False, 
+        extra="ignore"
+    )
 
 
 settings = Settings()
