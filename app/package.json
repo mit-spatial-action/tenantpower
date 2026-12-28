@@ -6,6 +6,8 @@
 	"scripts": {
 		"dev": "vite dev --force",
 		"build": "vite build",
+		"start": "node build",
+		"heroku-postbuild": "npm run build",
 		"preview": "vite preview",
 		"prepare": "svelte-kit sync || echo ''",
 		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
