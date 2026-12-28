@@ -6,7 +6,7 @@ export const variables = defineEnvVars({
 		public: true,
 		schema: z.string()
 	},
-	API_TOKEN: {
+	API_KEY: {
 		schema: z.string()
 	}
 });
