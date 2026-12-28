@@ -8,7 +8,7 @@
     import "@mapbox/mapbox-gl-geocoder/dist/mapbox-gl-geocoder.css";
 
     import { MB_TOKEN } from "$app/env/public";
-    import { appState } from "#lib/state.svelte";
+    import { appState } from "#lib/state.svelte.js";
     import { goto } from "$app/navigation";
     import { bbox } from "@turf/bbox";
 

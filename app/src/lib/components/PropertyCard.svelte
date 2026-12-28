@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { fly } from 'svelte/transition';
-	import { USDollar, muniExpand } from '#lib/helpers/helpers';
+	import { USDollar, muniExpand } from '#lib/helpers/helpers.js';
 	import type { Feature } from 'geojson';
 
 	let { feature }: { feature: Feature } = $props();

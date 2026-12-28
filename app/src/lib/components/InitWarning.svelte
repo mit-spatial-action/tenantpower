@@ -1,6 +1,6 @@
 <script lang="ts">
     import { fade, fly } from "svelte/transition";
-    import { appState } from "#lib/state.svelte";
+    import { appState } from "#lib/state.svelte.js";
 
     let isVisible = $state(true);
     let agreed = $state(false);
