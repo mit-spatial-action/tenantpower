@@ -2,17 +2,20 @@
     import { fade, fly } from "svelte/transition";
     import { Square } from "svelte-loading-spinners";
     import type { Snippet } from "svelte";
+
+    interface Props {
+        isOpen?: boolean;
+        close?: () => void;
+        children?: Snippet<[() => void]>;
+        spinning?: boolean;
+    }
+
     let {
         isOpen = false,
         close = () => {},
         children,
         spinning = false,
-    } = $props<{
-        isOpen?: boolean;
-        close?: () => void;
-        children?: Snippet;
-        spinning?: boolean;
-    }>();
+    }: Props = $props();;
 </script>
 
 {#if isOpen || spinning}
