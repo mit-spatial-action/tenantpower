@@ -1,8 +1,12 @@
 import { defineEnvVars } from '@sveltejs/kit/env';
+import { z } from 'zod';
 
 export const variables = defineEnvVars({
 	MB_TOKEN: {
-		public: true
+		public: true,
+		schema: z.string()
 	},
-	API_TOKEN: {}
+	API_TOKEN: {
+		schema: z.string()
+	}
 });
