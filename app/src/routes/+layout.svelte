@@ -1,24 +1,24 @@
 <script lang="ts">
-  import favicon from "$lib/assets/favicon.png";
-  import favicon32 from "$lib/assets/favicon_32x32.png";
-  import favicon192 from "$lib/assets/favicon_192x192.png";
+  import favicon from "#lib/assets/favicon.png";
+  import favicon32 from "#lib/assets/favicon_32x32.png";
+  import favicon192 from "#lib/assets/favicon_192x192.png";
   import SvelteSeo from "svelte-seo";
   import "@fontsource-variable/overpass";
-  import Overlay from "$lib/components/Overlay.svelte";
-  import Map from "$lib/components/Map.svelte";
-  import type { Config } from "$lib/schemas/instance";
-  import Modal from "$lib/components/Modal.svelte";
-  import Geocoder from "$lib/components/Geocoder.svelte";
+  import Overlay from "#lib/components/Overlay.svelte";
+  import Map from "#lib/components/Map.svelte";
+  import type { Config } from "#lib/schemas/instance";
+  import Modal from "#lib/components/Modal.svelte";
+  import Geocoder from "#lib/components/Geocoder.svelte";
   import { navigating } from "$app/state";
-  import { appState } from "$lib/state.svelte";
-  import { modalState } from "$lib/state.svelte";
+  import { appState } from "#lib/state.svelte";
+  import { modalState } from "#lib/state.svelte";
   let { children } = $props();
 
-  import "$lib/styles/global.scss";
-  import { config } from "$lib/config";
+  import "#lib/styles/global.scss";
+  import { config } from "#lib/config";
   const { title, description, canonical, keywords, images } = config;
 
-  const assetFiles = import.meta.glob("$lib/assets/*.{png,jpg,jpeg,svg}", {
+  const assetFiles = import.meta.glob("#lib/assets/*.{png,jpg,jpeg,svg}", {
     eager: true,
     import: "default",
   });

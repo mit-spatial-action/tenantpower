@@ -1,5 +1,5 @@
 <script>
-    import { appState } from "$lib/state.svelte";
+    import { appState } from "#lib/state.svelte";
     import { slide } from 'svelte/transition';
     
     const clearError = () => {

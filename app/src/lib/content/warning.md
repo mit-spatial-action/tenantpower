@@ -1,5 +1,5 @@
 <script>
-    import { config } from "$lib/config";
+    import { config } from "#lib/config";
     const { canonical } = config;
     import Message from "../components/Message.svelte";
 </script>

@@ -1,7 +1,7 @@
 <script lang="ts">
     import LabelTag from "./LabelTag.svelte";
-    import { USDollar, muniExpand, selectFeature } from "$lib/helpers/helpers";
-    import { appState } from "$lib/state.svelte";
+    import { USDollar, muniExpand, selectFeature } from "#lib/helpers/helpers";
+    import { appState } from "#lib/state.svelte";
     import type { Feature } from "geojson";
     let { feature }: { feature: Feature } = $props();
     const prop = $derived(feature?.properties ?? {});

@@ -1,7 +1,7 @@
 <script lang="ts">
-    import { appState } from "$lib/state.svelte";
-    import PropertyCard from "$lib/components/PropertyCard.svelte";
-    import AlsoOwned from "$lib/components/AlsoOwned.svelte";
+    import { appState } from "#lib/state.svelte";
+    import PropertyCard from "#lib/components/PropertyCard.svelte";
+    import AlsoOwned from "#lib/components/AlsoOwned.svelte";
     import type { FeatureCollection } from "geojson";
     import type { PageProps } from "./$types";
 

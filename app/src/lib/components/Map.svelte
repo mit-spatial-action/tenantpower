@@ -7,8 +7,8 @@
     import "mapbox-gl/dist/mapbox-gl.css";
     import "@mapbox/mapbox-gl-geocoder/dist/mapbox-gl-geocoder.css";
 
-    import { PUBLIC_MB_TOKEN } from "$env/static/public";
-    import { appState } from "$lib/state.svelte";
+    import { MB_TOKEN } from "$app/env/public";
+    import { appState } from "#lib/state.svelte";
     import { goto } from "$app/navigation";
     import { bbox } from "@turf/bbox";
 
@@ -106,7 +106,7 @@
     onMount(() => {
         map = new mapboxgl.Map({
             container: mapContainer,
-            accessToken: PUBLIC_MB_TOKEN,
+            accessToken: MB_TOKEN,
             style: initialState.style,
             bounds: initialState.bounds,
             maxBounds: new mapboxgl.LngLatBounds(
@@ -126,7 +126,7 @@
         });
 
         const geocoder = new MapboxGeocoder({
-            accessToken: PUBLIC_MB_TOKEN,
+            accessToken: MB_TOKEN,
             useBrowserFocus: true,
             mapboxgl: mapboxgl as any,
             types: "address",

@@ -1,4 +1,4 @@
-import { appState } from "$lib/state.svelte";
+import { appState } from "#lib/state.svelte";
 
 const towns: Record<string, string> = {
 		som: 'Somerville',
