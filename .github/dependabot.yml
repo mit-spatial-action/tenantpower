@@ -5,19 +5,23 @@
 
 version: 2
 updates:
-  - package-ecosystem: "uv" # See documentation for possible values
+  - package-ecosystem: uv # See documentation for possible values
     directory: "/api/" # Location of package manifests
     schedule:
-      interval: "weekly"
+      interval: weekly
     exclude-paths:
       - "pipelines/**"
-  - package-ecosystem: "npm" # See documentation for possible values
+  - package-ecosystem: npm # See documentation for possible values
     directory: "/app/" # Location of package manifests
     schedule:
-      interval: "weekly"
-  - package-ecosystem: "pip"
+      interval: weekly
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: weekly
+  - package-ecosystem: pip
     directory: "/" 
     schedule:
-      interval: "weekly"
+      interval: weekly
     exclude-paths:
       - "pipelines/**"
