@@ -1,6 +1,4 @@
-name: Deploy Workflow
-permissions:
-  contents: read
+name: Deploy to Dokku
 
 on:
   push:
@@ -9,32 +7,21 @@ on:
 
 jobs:
   deploy:
-    runs-on: ubuntu-latest    
+    runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository
+      - name: Cloning repo
         uses: actions/checkout@v7
-        
-      - name: Setup SSH
-        run: |
-          mkdir -p ~/.ssh
-          echo "${{ secrets.SSH_PRIVATE_KEY }}" > ~/.ssh/id_ed25519
-          chmod 600 ~/.ssh/id_ed25519
-          ssh-keyscan -H ${{ secrets.HOST }} >> ~/.ssh/known_hosts
-      - name: Deploy to server
-        run: |
-          ssh ${{ secrets.USER }}@${{ secrets.HOST }} << 'EOF'
-            # Ensure UV is Installed
-            curl -LsSf https://astral.sh/uv/install.sh | sh &&
-            source $HOME/.local/bin/env &&
+        with:
+          fetch-depth: 0
 
-            cd ${{ secrets.APP_DIR }} &&
-            git pull origin main &&
+      - name: Push API to Dokku
+        uses: github-action@v1.10.0
+        with:
+          git_remote_url: 'ssh://dokku@dfprod.dataplusfeminism.mit.edu:22/tenant-power-api'
+          ssh_private_key: ${{ secrets.SSH_PRIVATE_KEY }}
 
-            # Sync Dependencies
-            uv sync --frozen &&
-
-            # Restart Services
-            sudo -n systemctl daemon-reload &&
-            sudo -n systemctl restart tenantpower &&
-            sudo -n systemctl restart nginx
-          EOF
+      - name: Push App to Dokku
+        uses: github-action@v1.10.0
+        with:
+          git_remote_url: 'ssh://dokku@dfprod.dataplusfeminism.mit.edu:22/tenant-power'
+          ssh_private_key: ${{ secrets.SSH_PRIVATE_KEY }}
