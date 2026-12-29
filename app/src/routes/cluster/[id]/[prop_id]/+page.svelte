@@ -1,5 +1,5 @@
 <script lang="ts">
-    import { appState } from "#lib/state.svelte";
+    import { appState } from "#lib/state.svelte.js";
     import PropertyCard from "#lib/components/PropertyCard.svelte";
     import AlsoOwned from "#lib/components/AlsoOwned.svelte";
     import type { FeatureCollection } from "geojson";

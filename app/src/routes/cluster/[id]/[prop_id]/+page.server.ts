@@ -1,6 +1,7 @@
 import type { PageServerLoad } from './$types';
-import { API_KEY } from '$env/static/private';
-import type { Feature, FeatureCollection } from 'geojson';
+import { API_KEY} from "$app/env/private";
+import type { FeatureCollection } from 'geojson';
+import { error } from '@sveltejs/kit';
 
 export const load: PageServerLoad = async ({ params, fetch }) => {
     const { id, prop_id } = params;
@@ -10,7 +11,10 @@ export const load: PageServerLoad = async ({ params, fetch }) => {
         }
     });
 
-    if (!response.ok) return null;
+    if (!response.ok) {
+        error(response.status, `Failed to load cluster ${id}`);
+    }
+    
     const results = await response.json() as FeatureCollection;
 
     return {

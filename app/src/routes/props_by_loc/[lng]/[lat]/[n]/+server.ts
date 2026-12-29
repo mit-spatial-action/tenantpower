@@ -1,6 +1,5 @@
-import { json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { API_KEY } from '$env/static/private';
+import { API_KEY} from "$app/env/private";
 
 export const GET: RequestHandler = async ({ params, fetch }) => {
     const { lng, lat, n } = params;
@@ -16,6 +15,5 @@ export const GET: RequestHandler = async ({ params, fetch }) => {
     if (!response.ok) {
         return new Response(null, { status: response.status });
     }
-    const data = await response.json();
-    return json(data);
+    return await response.json();
 };

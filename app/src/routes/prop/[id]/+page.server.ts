@@ -1,5 +1,5 @@
 import type { PageServerLoad } from './$types';
-import { API_KEY } from '$env/static/private';
+import { API_KEY} from "$app/env/private";
 
 export const load: PageServerLoad = async ({ params, fetch }) => {
     const { id } = params;

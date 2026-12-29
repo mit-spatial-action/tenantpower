@@ -6,16 +6,16 @@
   import "@fontsource-variable/overpass";
   import Overlay from "#lib/components/Overlay.svelte";
   import Map from "#lib/components/Map.svelte";
-  import type { Config } from "#lib/schemas/instance";
+  import type { Config } from "#lib/schemas/instance.js";
   import Modal from "#lib/components/Modal.svelte";
   import Geocoder from "#lib/components/Geocoder.svelte";
   import { navigating } from "$app/state";
-  import { appState } from "#lib/state.svelte";
-  import { modalState } from "#lib/state.svelte";
+  import { appState } from "#lib/state.svelte.js";
+  import { modalState } from "#lib/state.svelte.js";
   let { children } = $props();
 
   import "#lib/styles/global.scss";
-  import { config } from "#lib/config";
+  import { config } from "#lib/config/index.js";
   const { title, description, canonical, keywords, images } = config;
 
   const assetFiles = import.meta.glob("#lib/assets/*.{png,jpg,jpeg,svg}", {
