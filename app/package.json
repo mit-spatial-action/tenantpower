@@ -19,7 +19,7 @@
 		"@mapbox/mapbox-gl-geocoder": "^5.1.2",
 		"@sveltejs/adapter-node": "^6.0.8",
 		"@sveltejs/kit": "^3.0.0-next.0",
-		"@turf/bbox": "^7.4.0",
+		"@turf/bbox": "^7.5.1",
 		"@types/geojson": "^7946.0.16",
 		"@types/mapbox__mapbox-gl-geocoder": "^5.1.2",
 		"bulma": "^1.0.4",
