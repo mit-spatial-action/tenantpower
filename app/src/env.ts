@@ -8,5 +8,8 @@ export const variables = defineEnvVars({
 	},
 	API_KEY: {
 		schema: z.string()
-	}
+	},
+	API_URL: {
+		schema: z.url()
+	},
 });
