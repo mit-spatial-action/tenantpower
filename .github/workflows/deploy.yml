@@ -15,13 +15,13 @@ jobs:
           fetch-depth: 0
 
       - name: Push API to Dokku
-        uses: github-action@v1.10.0
+        uses: dokku/github-action@v1.10.0
         with:
           git_remote_url: 'ssh://dokku@dfprod.dataplusfeminism.mit.edu:22/tenant-power-api'
           ssh_private_key: ${{ secrets.SSH_PRIVATE_KEY }}
 
       - name: Push App to Dokku
-        uses: github-action@v1.10.0
+        uses: dokku/github-action@v1.10.0
         with:
           git_remote_url: 'ssh://dokku@dfprod.dataplusfeminism.mit.edu:22/tenant-power'
           ssh_private_key: ${{ secrets.SSH_PRIVATE_KEY }}
