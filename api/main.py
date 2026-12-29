@@ -7,6 +7,9 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 from pydantic import computed_field, field_validator, PostgresDsn
 import asyncpg
 
+TITLE = "Tenant Power API"
+VERSION = "1.0.0"
+ROOT_PATH = "/"
 
 class Settings(BaseSettings):
     database_url: PostgresDsn
@@ -27,10 +30,6 @@ class Settings(BaseSettings):
 
 
 settings = Settings()
-
-TITLE = "Tenant Power API"
-VERSION = "1.0.0"
-ROOT_PATH = "/tenantpower"
 
 key_header = APIKeyHeader(name="X-API-Key", auto_error=True)
 
