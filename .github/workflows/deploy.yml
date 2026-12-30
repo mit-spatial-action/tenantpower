@@ -1,5 +1,8 @@
 name: Deploy to Dokku
 
+permissions:
+    contents: read
+
 on:
   push:
     branches:
